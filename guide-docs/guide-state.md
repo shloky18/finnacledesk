@@ -1,14 +1,16 @@
-# G.U.I.D.E. State: Module 3b
+# G.U.I.D.E. State: Module 4
 
-**Current stage:** Complete  
-**Stages completed:** Start, Requirements, Execution plan, Code generation plan, Code and test run, Finish
+**Current stage:** Finish  
+**Stages completed:** Requirements, Execution Plan, Code Generation Plan, Code and Test Run
 
-## Module complete
+## Module scope
+Implement `decide_claim()` in `claim_rules.py` - a pure Python function that applies three Finance rules to decide whether a claim is approved, refused, or needs manager review. No AI, no files, no database - everything is passed as arguments.
 
-Module 3b is complete and committed (bc9ca0f). The two deliverables work:
+## Implementation summary
+- Implemented `decide_claim()` with helper function `_normalize_vendor()`
+- Three rules: FIN-001 (meal limit by grade), FIN-003 (30-day deadline), FIN-008 (duplicate detection)
+- All 11 Module 4 tests pass
+- Pure function with no external dependencies
 
-1. **guard.py**: Detects staff IDs with regex `\bE\d{3}\b` and refuses if any ID other than the asker's is found, before any AI call.
-
-2. **agent.py**: LangGraph StateGraph with model_node (calls Gemini with tools), tool_node (executes requested tools), and routing that enforces MAX_AI_CALLS=4.
-
-All tests pass: 12 unit tests, 3 integration tests (handbook search cites FIN-001, claims query mentions EXP-0033, refusal blocks other employee data), and 8/8 system checks.
+## Next step
+Commit the changes.

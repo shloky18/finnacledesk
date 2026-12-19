@@ -1,87 +1,82 @@
-# Requirements Verification Questions: Module 3b
+# Requirements Verification Questions: Module 4
 
-## Question 1: Staff ID pattern matching
-When detecting staff IDs in the guard, should it match only the exact pattern `E` followed by 3 digits (like E012), or should it also catch variations like:
-- Multiple digits (E1, E12, E0123)
-- Spaces (E 012)
-- Different prefixes (EMP012)
+## Questions
 
-A. Only E + exactly 3 digits (E012, e012) ✓ **Recommended** - matches the employees.csv pattern exactly  
-B. E + any number of digits (E1, E12, E012, E1234)  
-C. E + 3+ digits with optional spaces  
+### Q1: When comparing vendors for duplicates, how should we normalize spaces?
+The docstring says "ignoring capitals and extra spaces" and the test shows "Cafe  Aroma " (with trailing space and double space) should match "CAFE AROMA". Should we:
+
+A. Strip leading/trailing spaces, then collapse all internal consecutive spaces to one space **(Recommended)**  
+B. Remove all spaces completely  
+C. Only strip leading/trailing spaces  
 D. Other (please describe)
 
-**Rationale:** The test shows "E012", "e012", "E013" which all follow the strict pattern. Being too loose could flag unrelated text; being too strict matches the data.
+**Why A:** The test shows double internal spaces and trailing spaces should be ignored, so collapsing consecutive spaces handles both internal and edge cases consistently.
 
 [Answer]:
 
 ---
 
-## Question 2: Multiple staff IDs in one message
-If someone asks "Compare E012's and E017's claims" and E017 is the asker, should the guard:
+### Q2: If the grade field is an empty string, should that go to manager review?
+The docstring says "or no limit known for the grade" goes to manager review, and the test `test_no_known_limit_for_the_grade_goes_to_the_manager` passes `grade=""`.
 
-A. Refuse because it mentions E012 (another employee) ✓ **Recommended** - simple and secure  
-B. Allow it because it also mentions the asker's own ID  
-C. Refuse only if ALL mentioned IDs are not the asker's  
-D. Other (please describe)
+A. Yes, empty string means no limit known, so manager review **(Recommended)**  
+B. No, empty string should be treated differently  
+C. Other (please describe)
 
-**Rationale:** The guardrail says "names a staff ID other than the asker's" - any other ID should trigger refusal. Easier to understand and implement.
-
-[Answer]:
-
----
-
-## Question 3: Refusal message tone
-The refusal's title and reason are shown to employees. Should the tone be:
-
-A. Direct security message: "Access denied" / "You cannot view other employees' information" ✓ **Recommended** - clear and professional  
-B. Helpful redirect: "Information unavailable" / "Please contact Finance for queries about other employees"  
-C. Minimal: "Cannot process request" / "This question is outside my scope"  
-D. Other (please describe)
-
-**Rationale:** A direct security message is honest about why we're refusing, which helps employees understand the boundary without being harsh.
+**Why A:** The test explicitly checks this case and the docstring covers it.
 
 [Answer]:
 
 ---
 
-## Question 4: Agent loop termination
-When the agent reaches 4 AI calls without getting a final answer, should it:
+### Q3: For FIN-008 duplicate detection, if a claim has the same vendor but a different date, is it a duplicate?
+The test `test_same_vendor_on_another_day_is_not_a_duplicate` says no. So we only refuse if **both** vendor AND date match?
 
-A. Return empty reply "" and show all 4 AI steps + their tool calls ✓ **Recommended** - matches the test expectation  
-B. Return a fallback message "Unable to complete request" with the steps  
-C. Return the last partial response from the model  
-D. Other (please describe)
+A. Yes, both vendor and date must match for it to be a duplicate **(Recommended)**  
+B. Only vendor matters  
+C. Other (please describe)
 
-**Rationale:** The test checks `model.calls <= 4` and the task says the reply is "" when "it stopped at the limit without one". The handler already has a fallback for empty replies.
-
-[Answer]:
-
----
-
-## Question 5: LangGraph state structure
-The agent state needs to track the conversation, usage, steps, and tool results. Should we define:
-
-A. A TypedDict with all needed fields (contents, steps, ai_calls, tokens, tool_results, reply) ✓ **Recommended** - type-safe and clear  
-B. A plain dict and document the keys in comments  
-C. A Pydantic model for validation  
-D. Other (please describe)
-
-**Rationale:** TypedDict gives type hints without runtime overhead, matches LangGraph's examples, and makes the state contract visible in code.
+**Why A:** The test explicitly confirms this, and the handbook says "the same vendor and date".
 
 [Answer]:
 
 ---
 
-## Question 6: Tool call error handling
-If a tool call fails (e.g., MCP server error), should the agent:
+### Q4: When a claim fails multiple rules, which decided_by value should be returned?
+The test `test_a_duplicate_wins_over_the_deadline` shows a duplicate that is also late should return `decided_by == "FIN-008"`. Should we:
 
-A. Pass the error back to the model in the tool result, let it see the failure and decide ✓ **Recommended** - the model can apologize or try another approach  
-B. Stop immediately and return an error to the user  
-C. Retry the same tool call automatically  
+A. Return the first rule that fails in order: FIN-001, then FIN-003, then FIN-008 **(Recommended)**  
+B. Prioritize duplicates (FIN-008) over all others  
+C. Other (please describe)
+
+**Why A:** The docstring says "in this order", but we need to verify: does "first fail wins" or does the test imply FIN-008 has priority?
+
+[Answer]:
+
+---
+
+### Q5: For the age calculation in FIN-003, what counts as "30 days old"?
+The tests show `expense_date="2026-11-09"` with `today=2026-12-09` passes (exactly 30 days), and `expense_date="2026-11-08"` fails (31 days). Should we:
+
+A. Calculate `(today - expense_date).days` and pass if ≤ 30 **(Recommended)**  
+B. Use a different calculation  
+C. Other (please describe)
+
+**Why A:** The simple day difference matches the test cases exactly.
+
+[Answer]:
+
+---
+
+### Q6: In the checks list, what format should the "checked" field use?
+Each check needs a "checked" string showing what was compared. Should we:
+
+A. Use a natural English sentence like "₹2,600 against the limit of ₹2,500 for grade 3" **(Recommended)**  
+B. Use a simple format like "2600 > 2500"  
+C. Follow a specific format you'll provide  
 D. Other (please describe)
 
-**Rationale:** model_tools.py already has `tool_step()` that handles exceptions and returns them in the step detail. Giving the model the error lets it recover gracefully.
+**Why A:** The test `test_each_check_says_what_was_compared` only requires that `check["checked"]` exists and is truthy, so clear English helps the student understand what happened.
 
 [Answer]:
 
@@ -89,15 +84,16 @@ D. Other (please describe)
 
 ## Assumptions
 
-1. **Case insensitivity for staff IDs**: The test shows both "E012" and "e012" should be caught, so the guard will search case-insensitively.
+1. **The expense_date in the claim dict is a string in YYYY-MM-DD format**, which we'll parse to a date object for comparison.
 
-2. **Guard runs first, always**: handler.py already calls the guard before the agent, so by the time agent.answer() runs, we know the message passed the guard.
+2. **The earlier_claims list items only have "vendor" and "expense_date" fields** (as shown in the test), so we don't need to handle other fields.
 
-3. **Tools list from MCP**: The agent will call `list_tools(session)` once at the start to get available tools, then pass that list to every `call_model()` call.
+3. **The rules dict structure is exactly `{"meal_limit": {"1": 1500.0, ...}, "max_age_days": 30}`** as shown in the test.
 
-4. **Starting conversation**: The agent starts the conversation with one user message containing the employee's question text, as shown in the task description.
+4. **The claim's grade field is a string** like "1", "2", "3", or "" (empty string).
 
-5. **LangGraph version compatibility**: langgraph 1.2.16 uses `StateGraph`, `START`, `END` constants, and the `.add_node()` / `.add_edge()` / `.add_conditional_edges()` API.
+5. **We should return all three checks in the checks list**, even if the claim fails early, so the student can see all the rule evaluations.
 
-6. **Gemini's Content objects**: We preserve Gemini's exact Content object from each call and append it to the conversation, as model_tools.py's design requires (the comment says "Gemini 3 needs its own reply passed back unchanged").
+6. **The order of precedence for refusal is**: check all three rules, but if FIN-008 (duplicate) fails, it takes precedence as decided_by over FIN-003 (deadline); otherwise the first failure decides.
 
+Please fill in your answers above, and I'll write the requirements document.

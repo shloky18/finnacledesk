@@ -1,0 +1,49 @@
+﻿python.exe : 2026-12-18 16:33:16,751 - handler - INFO - Handling message from Rohan Gupta 
+(E012)
+At line:1 char:32
++ ... NG='utf-8'; & .venv\Scripts\python.exe ask.py "What does rule FIN-099 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-12-18 16:3...an Gupta (E012):String) [], Rem 
+   oteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-12-18 16:33:17,761 - httpx2 - INFO - HTTP Request: POST 
+https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents 
+"HTTP/1.1 200 OK"
+2026-12-18 16:33:17,857 - handler - INFO - Handbook search completed in 1.11s
+2026-12-18 16:33:17,888 - google_genai.models - INFO - AFC is enabled with max remote calls: 
+10.
+2026-12-18 16:33:18,794 - httpx2 - INFO - HTTP Request: POST 
+https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent 
+"HTTP/1.1 200 OK"
+2026-12-18 16:33:18,800 - gemini_client - INFO - Gemini call successful: 411 tokens in 0.92s
+2026-12-18 16:33:18,802 - handler - INFO - Successfully generated reply: 411 tokens
+{
+  "reply": "The provided handbook passages do not contain a rule with the ID FIN-099. If you have questions regarding this, please ask the Finance team.",
+  "steps": [
+    {
+      "kind": "search",
+      "title": "Searched the handbook",
+      "detail": "5 passages, best match 0.75",
+      "seconds": 1.11
+    },
+    {
+      "kind": "ai",
+      "title": "Asked Gemini",
+      "seconds": 0.92,
+      "tokens": 411
+    }
+  ],
+  "usage": {
+    "ai_calls": 1,
+    "input_tokens": 380,
+    "output_tokens": 31,
+    "total_tokens": 411,
+    "seconds": 2.02
+  },
+  "confidence": {
+    "level": "unsure",
+    "score": 0.75,
+    "note": "The answer cites no handbook rule."
+  }
+}

@@ -12,7 +12,7 @@ The tool should return claims as JSON. Should each claim be a dictionary with al
 **Recommended:** A
 **Why:** The tests check for specific fields (claim_id, employee_id, expense_date, vendor, category, amount, status, submitted_on), so all columns should be included.
 
-[Answer]:
+[Answer]:A
 
 ## Q2: Sorting order for "newest first"
 The requirement says "newest first". Which date field determines this order?
@@ -26,7 +26,7 @@ The requirement says "newest first". Which date field determines this order?
 **Recommended:** B
 **Why:** "Newest first" in a claims context typically means most recently submitted, which is submitted_on. The test with E012 expects EXP-0031 before EXP-0027, and EXP-0031 was submitted on 2026-12-02 while EXP-0027 was submitted on 2026-11-21.
 
-[Answer]:
+[Answer]:B
 
 ## Q3: Handling unknown employee IDs
 If an employee ID doesn't exist in employees.csv, what should the tool return?
@@ -40,7 +40,7 @@ If an employee ID doesn't exist in employees.csv, what should the tool return?
 **Recommended:** A
 **Why:** The test `test_an_unknown_employee_gets_no_claims` expects an empty list for E999.
 
-[Answer]:
+[Answer]:A
 
 ## Q4: Error message when asker_id is missing
 When there's no asker_id in the request's _meta, the tool should raise an error. What should the message say?
@@ -54,7 +54,7 @@ When there's no asker_id in the request's _meta, the tool should raise an error.
 **Recommended:** C
 **Why:** The test checks that "asker" appears in the error message (case-insensitive), so any clear message with that word will pass.
 
-[Answer]:
+[Answer]:C
 
 ## Q5: Date format in returned claims
 Should dates in the returned JSON use the same format as in the CSV, or be transformed?
@@ -68,7 +68,7 @@ Should dates in the returned JSON use the same format as in the CSV, or be trans
 **Recommended:** A
 **Why:** The test `test_each_claim_has_the_described_fields` expects `claim["expense_date"] == "2026-12-07"`, which is the YYYY-MM-DD string format from the CSV.
 
-[Answer]:
+[Answer]:A
 
 ## Q6: Input validation
 The tool should take no inputs. Should we validate this with a Pydantic model, a plain class, or just check in the function?
@@ -82,7 +82,7 @@ The tool should take no inputs. Should we validate this with a Pydantic model, a
 **Recommended:** A
 **Why:** The rules explicitly say "Check that with a Pydantic model that accepts no fields", and it matches the existing pattern with SearchHandbookInput.
 
-[Answer]:
+[Answer]:A
 
 ---
 

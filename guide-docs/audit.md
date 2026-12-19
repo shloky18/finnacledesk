@@ -106,3 +106,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE \"AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_\". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message \"Module 3b: the guard and the agent\"."
 **Done:** Implemented guard.py with regex staff ID detection (FR1-FR3). Implemented agent.py with LangGraph StateGraph, model_node, tool_node, and routing (FR4-FR9). Fixed naming collision and state structure. All 12 unit tests passed, 3 integration tests passed (FIN-001 cited, EXP-0033 mentioned, refusal with no AI/tool calls), and check.py 8/8 passed. Wrote test-report.md. All checklist items verified.
 **Decision:** Code and test run complete - proceeding to Finish.
+
+## Finish, 2026-12-19T15:20:13Z
+**Student said:** (continuing after code and test approval)
+**Done:** Updated guide-state.md to Finish stage. Staged all files with `git add -A`. Ran key check `git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_"` which found no keys (correct result). Reviewed 16 staged files: agent.py, guard.py, guide-docs files, test outputs. Committed with message "Module 3b: the guard and the agent" (commit bc9ca0f).
+**Decision:** Module 3b complete. The guard blocks questions about other employees' data before any AI call. The agent runs a LangGraph loop where the model chooses tools, with a 4-call maximum enforced in code.

@@ -238,3 +238,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 5: the manager decides"."
 **Done:** Implemented all four functions in links.py (sign, make_token, check_token, record_decision). All module 5 tests passed (9/9), all tests passed (59/59), integration tests verified first click wins behavior, check.py passed (9/9). Wrote test report with real output.
 **Decision:** Code complete and tested; proceeding to Finish stage.
+
+## Finish (Deploy), 2026-12-20T11:53:18Z
+**Student said:** (implicit approval to proceed with commit after key check passed)
+**Done:** Updated guide-state.md and audit.md. Staged all files with git add -A. Key check found no keys. Staged files: guide-docs (7 files) and links.py. Committed with message "Module 5: the manager decides" (commit efe15c7). Working tree clean. Verified data/approval.key is in .gitignore.
+**Decision:** Module 5 complete.

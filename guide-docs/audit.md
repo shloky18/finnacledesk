@@ -105,3 +105,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** (waiting for approval to stage and commit)
 **Done:** Updated guide-state.md and audit.md before staging. Ready to stage evals/scenarios.yaml, guide-docs/, and interview-checklist.md, run key check, and commit.
 **Decision:** Awaiting commit message from student
+
+## Finish (commit), 2026-12-20T15:06:34Z
+**Student said:** "commit it for me"
+**Done:** Staged 8 files (563 insertions), ran key check (no keys found), committed with message "Module 6: Add eval cases for normal receipt and prompt injection defense". Commit hash: 4bcadd2
+**Decision:** Ready to push to GitHub
